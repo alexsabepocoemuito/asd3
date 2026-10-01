@@ -8,6 +8,7 @@ import {
 } from "./carrinho.js";
 
 const lista = document.getElementById("listaCarrinho");
+const subtotal = document.getElementById("valorSubtotal");
 const total = document.getElementById("valorTotal");
 
 function renderizarCarrinho() {
@@ -17,12 +18,13 @@ function renderizarCarrinho() {
 
     if (carrinho.length === 0) {
         lista.innerHTML = "<h3>Seu carrinho está vazio.</h3>";
-        total.innerHTML = "R$ 0,00";
+        subtotal.textContent = "R$ 0,00";
+        total.textContent = "R$ 0,00";
         return;
     }
 
     carrinho.forEach(produto => {
-        const subtotal = (produto.preco * produto.quantidade).toFixed(2);
+        const subtotalProduto = (produto.preco * produto.quantidade).toFixed(2);
         
         lista.innerHTML += `
             <div class="produtoCarrinho">
@@ -35,7 +37,7 @@ function renderizarCarrinho() {
                         <span>${produto.quantidade}</span>
                         <button onclick="aumentar(${produto.id})">+</button>
                     </div>
-                    <p class="subtotal">Subtotal: R$ ${subtotal}</p>
+                    <p class="subtotal">Subtotal: R$ ${subtotalProduto}</p>
                     <button class="remover" onclick="remover(${produto.id})">
                         Remover
                     </button>
@@ -44,8 +46,12 @@ function renderizarCarrinho() {
         `;
     });
 
-    const totalFormatado = calcularTotal().toFixed(2);
-    total.innerHTML = `R$ ${totalFormatado}`;
+    const subtotalFormatado = calcularTotal().toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    subtotal.textContent = `R$ ${subtotalFormatado}`;
+    total.textContent = `R$ ${subtotalFormatado}`;
 }
 
 window.aumentar = (id) => {
